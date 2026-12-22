@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CsvAuditorHost/CsvAuditorHost.csproj" />
+  <Project Path="CsvAuditorMcp.Tests/CsvAuditorMcp.Tests.csproj" />
+  <Project Path="CsvAuditorMcp/CsvAuditorMcp.csproj" />
+</Solution>
