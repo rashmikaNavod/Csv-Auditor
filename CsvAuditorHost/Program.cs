@@ -1,5 +1,4 @@
 ﻿using Google.GenAI;
-using Google.GenAI.Interactions.Models.Interactions;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 

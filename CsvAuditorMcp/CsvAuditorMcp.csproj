@@ -8,9 +8,13 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="CsvHelper" Version="34.1.0" />
       <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
       <PackageReference Include="ModelContextProtocol" Version="2.5.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\CsvAuditor.Application\CsvAuditor.Application.csproj" />
+      <ProjectReference Include="..\CsvAuditor.Infrastructure\CsvAuditor.Infrastructure.csproj" />
     </ItemGroup>
 
 </Project>

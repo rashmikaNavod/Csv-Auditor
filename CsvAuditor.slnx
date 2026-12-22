@@ -1,4 +1,7 @@
 <Solution>
+  <Project Path="CsvAuditor.Application/CsvAuditor.Application.csproj" />
+  <Project Path="CsvAuditor.Domain/CsvAuditor.Domain.csproj" />
+  <Project Path="CsvAuditor.Infrastructure/CsvAuditor.Infrastructure.csproj" />
   <Project Path="CsvAuditorHost/CsvAuditorHost.csproj" />
   <Project Path="CsvAuditorMcp.Tests/CsvAuditorMcp.Tests.csproj" />
   <Project Path="CsvAuditorMcp/CsvAuditorMcp.csproj" />

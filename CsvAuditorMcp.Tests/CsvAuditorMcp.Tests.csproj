@@ -18,4 +18,9 @@
         <Using Include="Xunit"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\CsvAuditor.Application\CsvAuditor.Application.csproj" />
+      <ProjectReference Include="..\CsvAuditor.Infrastructure\CsvAuditor.Infrastructure.csproj" />
+    </ItemGroup>
+
 </Project>
