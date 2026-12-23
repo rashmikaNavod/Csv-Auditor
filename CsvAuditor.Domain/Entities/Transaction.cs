@@ -1,6 +1,9 @@
-﻿namespace CsvAuditor.Domain.Entities;
+﻿using CsvHelper;
 
-public sealed class Transaction
+namespace CsvAuditor.Domain.Entities;
+
+[CsvRecord]
+public sealed partial class Transaction
 {
     public DateOnly Date { get; init; }
 

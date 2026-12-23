@@ -4,5 +4,5 @@ namespace CsvAuditor.Application.Interfaces;
 
 public interface IStatementReader
 {
-    IReadOnlyList<Transaction> ReadTransactions(string csv);
+    IReadOnlyList<Transaction> ReadTransactions(string fileName);
 }
