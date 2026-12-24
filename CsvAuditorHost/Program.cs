@@ -75,14 +75,29 @@ while (true)
     history.Add(new ChatMessage(ChatRole.User, message));
     
     Console.WriteLine("Assistant: ");
-    
-    var response = "";
 
-    await foreach (var item in chatClient.GetStreamingResponseAsync(history, chatOptions))
+    try
     {
-        Console.WriteLine(item.Text);
-        response += item.Text;
-    }
+        var response = "";
+
+        await foreach (var item in chatClient.GetStreamingResponseAsync(history, chatOptions))
+        {
+            Console.WriteLine(item.Text);
+            response += item.Text;
+        }
+        
+        Console.WriteLine();
     
-    history.Add(new ChatMessage(ChatRole.Assistant, response));
+        history.Add(new ChatMessage(ChatRole.Assistant, response));
+    }
+    catch (Google.GenAI.ServerError)
+    {
+        Console.WriteLine("Gemini server is busy. please try again later.");
+        history.RemoveAt(history.Count - 1);
+    }
+    catch (HttpRequestException)
+    {
+        Console.WriteLine("Network error. Check your internet connection.");
+        history.RemoveAt(history.Count - 1);
+    }
 }
