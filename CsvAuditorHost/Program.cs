@@ -5,9 +5,10 @@ using ModelContextProtocol.Client;
 
 var configuration = new ConfigurationBuilder()
     .AddUserSecrets<Program>()
+    .AddEnvironmentVariables()
     .Build();
     
-var key = configuration["key"]
+var key = configuration["Key"]
     ?? throw new Exception("API key not found");
 
 IChatClient chatClient = new Client(apiKey:key)
@@ -52,8 +53,7 @@ var transport = new StdioClientTransport(
         Arguments = [serverPath]
     });
 
-await using var mcpClient =
-    await McpClient.CreateAsync(transport);
+await using var mcpClient = await McpClient.CreateAsync(transport);
 
 var tools = await mcpClient.ListToolsAsync();
 

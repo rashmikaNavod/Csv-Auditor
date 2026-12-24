@@ -1,15 +1,11 @@
-﻿using System.Globalization;
-using CsvHelper;
+﻿using CsvHelper;
 using CsvAuditor.Application.Interfaces;
 using CsvAuditor.Domain.Entities;
 
 namespace CsvAuditor.Infrastructure.Csv;
 
-public sealed class CsvStatementReader : IStatementReader
+public sealed class CsvStatementReader(string approvedDirectory) : IStatementReader
 {
-    private const string approvedDirectory =
-        @"G:\Playground\CsvAuditor\CsvAuditor\ApprovedStatements";
-    
     public IReadOnlyList<Transaction> ReadTransactions(string fileName)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
@@ -42,9 +38,7 @@ public sealed class CsvStatementReader : IStatementReader
             throw new UnauthorizedAccessException(
                 "Linked files are not allowed.");
         }
-
-        using var reader = new StreamReader(filePath);
-
+        
         using var csv = CsvReader.FromFile(filePath);
 
         return csv.GetRecords<Transaction>().ToList();
